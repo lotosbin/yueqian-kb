@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跃迁智能 · 企业知识库与客服机器人，9800 元交付上线</title>
+<style>
+  :root{
+    --bg:#0b0d10;
+    --panel:#12151a;
+    --line:#20252d;
+    --text:#e8eaed;
+    --muted:#9aa3ad;
+    --accent:#4ade80;
+    --accent-dim:#1f3d2c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{padding:28px 0;border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:700;letter-spacing:.5px;font-size:17px}
+  .logo span{color:var(--accent)}
+  .nav a{color:var(--muted);text-decoration:none;font-size:14px}
+  .nav a:hover{color:var(--text)}
+
+  .hero{padding:72px 0 56px}
+  .tag{
+    display:inline-block;font-size:12px;letter-spacing:1px;
+    color:var(--accent);border:1px solid var(--accent-dim);
+    background:rgba(74,222,128,.06);
+    padding:5px 12px;border-radius:999px;margin-bottom:22px;
+  }
+  h1{font-size:clamp(28px,5vw,46px);line-height:1.25;letter-spacing:-.5px;font-weight:700}
+  h1 em{color:var(--accent);font-style:normal}
+  .sub{color:var(--muted);font-size:17px;margin-top:20px;max-width:640px}
+  .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:13px 26px;border-radius:10px;
+    text-decoration:none;font-size:15px;font-weight:600;transition:.18s;
+  }
+  .btn-primary{background:var(--accent);color:#06240f}
+  .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.08)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:#3a4250;background:#151920}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;margin:56px 0 0;
+  }
+  .stat{background:var(--panel);padding:22px 20px}
+  .stat b{display:block;font-size:26px;color:var(--accent);letter-spacing:-.5px}
+  .stat small{color:var(--muted);font-size:13px}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin-bottom:10px;letter-spacing:-.3px}
+  .lead{color:var(--muted);margin-bottom:34px;font-size:15px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:24px;
+  }
+  .card h3{font-size:16px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px}
+  .num{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:1px;display:block;margin-bottom:10px}
+
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:500;font-size:13px;letter-spacing:.5px}
+  td:last-child,th:last-child{text-align:right}
+  .hl{color:var(--accent);font-weight:600}
+
+  .price-box{
+    background:linear-gradient(180deg,#151a20,#101318);
+    border:1px solid #2a3340;border-radius:16px;padding:40px;
+    display:flex;justify-content:space-between;align-items:center;
+    gap:28px;flex-wrap:wrap;
+  }
+  .price-num{font-size:44px;font-weight:700;letter-spacing:-1px}
+  .price-num small{font-size:15px;color:var(--muted);font-weight:400;letter-spacing:0}
+  .price-list{color:var(--muted);font-size:14px;margin-top:8px}
+
+  .steps{counter-reset:s;list-style:none}
+  .steps li{
+    counter-increment:s;position:relative;
+    padding-left:48px;margin-bottom:26px;
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:0;
+    width:30px;height:30px;border-radius:50%;
+    background:var(--accent-dim);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:700;
+  }
+  .steps b{display:block;margin-bottom:4px}
+  .steps span{color:var(--muted);font-size:14px}
+
+  .faq p{color:var(--muted);font-size:14px;margin-bottom:6px}
+  .faq b{display:block;margin:22px 0 6px;font-size:15px;color:var(--text)}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:13px}
+  .contact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px;margin-top:20px}
+  .contact .line{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}
+  .contact .k{color:var(--muted);width:76px;flex:none;font-size:14px}
+  @media(max-width:640px){
+    .stats{grid-template-columns:1fr}
+    .price-box{padding:28px}
+    .price-num{font-size:36px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">跃迁<span>·</span>智能</div>
+    <a href="./demo.html">先试一下 demo →</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">企业知识库 · 客服机器人 · 一次性交付</div>
+    <h1>把你公司里的<em>所有文档和话术</em><br>变成一个随时能回答问题的员工</h1>
+    <p class="sub">
+      产品手册、售后话术、报价规则、内部制度——散在微信、飞书、每个人的脑子里。
+      我们把它整理成一套能用自然语言问答的内部系统，新人上手不用再问人，客服答复不用再翻文件。
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#price">看交付内容与价格</a>
+      <a class="btn btn-ghost" href="./demo.html">先看一个能点的 demo</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>¥9,800</b><small>一次性交付，含部署上线</small></div>
+      <div class="stat"><b>2 个月</b><small>对标的客服人力成本回本周期</small></div>
+      <div class="stat"><b>10 天</b><small>从启动到可用的标准工期</small></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>你现在的处境，大概率是这样</h2>
+    <p class="lead">不是没有资料，是资料找不回来。</p>
+    <div class="cards">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>新人问同一批问题</h3>
+        <p>产品怎么配、售后怎么处理、这个能不能退——老人一天被问八遍，培训成本变成隐形的加班。</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>客服答复不一致</h3>
+        <p>三个人三种说法，客户截图来对质。规则写在某个 Excel 里，没人记得最新版是哪版。</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>知识随人走</h3>
+        <p>核心员工一离职，客户怎么维护、供应商怎么对接，全成了断层。文档在，但没人找得到。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>交付什么</h2>
+    <p class="lead">不是给你一个软件账号让你自己搭，是把系统做完、调到能用、交到你手上。</p>
+    <table>
+      <thead><tr><th>交付项</th><th>内容</th><th>你拿到的东西</th></tr></thead>
+      <tbody>
+        <tr><td>知识整理</td><td>把散落的文档、话术、表格清洗成结构化知识库</td><td class="hl">一套可检索的知识库</td></tr>
+        <tr><td>问答机器人</td><td>基于你资料的问答入口，支持微信/网页/内部系统嵌入</td><td class="hl">一个能用的问答入口</td></tr>
+        <tr><td>话术校准</td><td>按你的语气与合规要求调回答风格，拒绝编造</td><td class="hl">一份回答边界说明</td></tr>
+        <tr><td>部署上线</td><td>服务器、域名、访问权限全部配好</td><td class="hl">一个能直接用的链接</td></tr>
+        <tr><td>交接培训</td><td>1 次线上培训 + 操作手册，教你自己维护</td><td class="hl">后续自己可改</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="price">
+    <h2>价格</h2>
+    <p class="lead">一次性，不绑年费。觉得没用，第二个月不用续任何东西。</p>
+    <div class="price-box">
+      <div>
+        <div class="price-num">¥9,800 <small>/ 一次性</small></div>
+        <div class="price-list">含知识整理、机器人搭建、部署上线、1 次培训 · 首付款 50% 启动</div>
+      </div>
+      <a class="btn btn-primary" href="#contact">约 20 分钟聊聊</a>
+    </div>
+    <p class="lead" style="margin-top:24px;font-size:13px">
+      不接的：需要长期驻场、需要对接 5 个以上老系统、预算低于 6,800 的项目——这些做不好，我不接。
+    </p>
+  </section>
+
+  <section>
+    <h2>10 天怎么走完</h2>
+    <p class="lead">你在白天正常上班，我晚上推进，只在两个节点要你 30 分钟。</p>
+    <ol class="steps">
+      <li><b>第 1 天 · 对齐</b><span>30 分钟通话：你要它回答什么问题、哪些不能说。我当场给你看一个类似场景的 demo。</span></li>
+      <li><b>第 2–3 天 · 出 demo</b><span>用你的真实资料做一个能点的版本，你先试，不满意这时候停，不收费。</span></li>
+      <li><b>第 4–8 天 · 搭建</b><span>知识清洗、边界调优、接口对接。中间不需要你参与。</span></li>
+      <li><b>第 9 天 · 验收</b><span>你拿 20 个真实问题考它，答错的我改。标准是 90% 以上答对且不编造。</span></li>
+      <li><b>第 10 天 · 交付</b><span>部署上线 + 培训 + 手册。尾款结清。</span></li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2>常见顾虑</h2>
+    <p class="lead">先说清楚，省得后面扯皮。</p>
+    <b>你会不会拿我的资料去训练模型？</b>
+    <p>不会。资料只用于你这套系统的检索，交付后可以随时要求删除全部原始数据。</p>
+    <b>机器人乱答怎么办？</b>
+    <p>答不上来就说不知道，并转人工。这是默认设定，我不会为了"看起来聪明"让它编造。验收时我会专门用诱导性问题测它。</p>
+    <b>我不会技术，能维护吗？</b>
+    <p>能。日常维护就是往知识库里丢新文档，跟用网盘一样。真的要改结构，找我，按次收。</p>
+    <b>为什么比平台上的报价贵？</b>
+    <p>平台上 ¥99 到 ¥1,200 的是模板和引流价，交付的是同一个空壳。我做的是把你这家的资料洗干净、调到能用、部署好。如果你要的是空壳，那个价格你直接买就行，不用找我。</p>
+  </section>
+
+  <section id="contact">
+    <h2>怎么开始</h2>
+    <p class="lead">先看 demo，再决定要不要聊。demo 是我按你行业做的，不收费。</p>
+    <div class="contact">
+      <div class="line"><span class="k">小红书</span><span>私信 <b>@bin^2</b>，说一句"知识库"</span></div>
+      <div class="line"><span class="k">试一下</span><span><a href="./demo.html" style="color:#4ade80">点这里先问它几个问题 →</a></span></div>
+      <div class="line"><span class="k">响应</span><span>工作日晚上统一回复，当天必回</span></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    跃迁智能 · 企业知识库与流程自动化交付 · 2026
+  </div>
+</footer>
+
+</body>
+</html>

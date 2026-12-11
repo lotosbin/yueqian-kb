@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-11",
+  "currency": "CNY",
+  "items": {
+    "main_price": 9800,
+    "main_price_text": "9800",
+    "deposit": 4900,
+    "balance": 4900,
+    "delivery_days": 10,
+    "minimum_budget": 6800,
+    "addon_price": 12800,
+    "change_fee": 800,
+    "knowledge_only": 4800,
+    "invoice_rate": 0.06,
+    "acceptance": "20题答对18题"
+  },
+  "note": "价格唯一真值。机器人输出前做字符串校验，匹配不上就拒答转人工。改价只改这里。"
+}

@@ -72,6 +72,21 @@ function priceGuard(text){
   }
   return true;
 }
+/** 复制公众号名到剪贴板：无 navigator.clipboard 时用 textarea 兜底 */
+function copyLead(btn){
+  const text = btn.getAttribute("data-clip") || "bin2的未来研究";
+  const done = () => { btn.textContent = "已复制 ✓ 去微信搜这个名字"; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch (e) {}
+  document.body.removeChild(ta);
+}
 /** 每条回答后追加留资卡：让满意的人有下一步动作 */
 let leadShown = false;
 function leadCard(){
@@ -79,7 +94,7 @@ function leadCard(){
   leadShown = true;
   const d = document.createElement("div");
   d.className = "lead";
-  d.innerHTML = "<b>想让我直接帮你看？</b><br>把你的 3 份文档发我，我先用它做个能点的 demo，你自己问一遍。答不上来的地方，正好暴露文档缺什么。<br><a class='lead-btn' href='#lead' onclick='return false'>添加微信，说「知识库」</a><div class='ghost-note'>不群里发，一对一；不满意随时停，不收费。</div>";
+  d.innerHTML = "<b>想让我直接帮你看？</b><br>把你的 3 份文档发我，我先用它做个能点的 demo，你自己问一遍。答不上来的地方，正好暴露文档缺什么。<br><button type='button' class='lead-btn' data-clip='bin2的未来研究' onclick='copyLead(this)'>复制公众号名：bin2的未来研究</button><div class='ghost-note'>点一下复制名字 → 微信搜「bin2的未来研究」→ 发一句「知识库」。不群里发，一对一；不满意随时停，不收费。</div>";
   chat.appendChild(d);
   chat.scrollTop = chat.scrollHeight;
 }

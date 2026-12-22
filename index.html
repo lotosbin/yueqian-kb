@@ -23,9 +23,10 @@
   }
   .wrap{max-width:960px;margin:0 auto;padding:0 24px}
   header{padding:28px 0;border-bottom:1px solid var(--line)}
-  .nav{display:flex;justify-content:space-between;align-items:center}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
   .logo{font-weight:700;letter-spacing:.5px;font-size:17px}
   .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap}
   .nav a{color:var(--muted);text-decoration:none;font-size:14px}
   .nav a:hover{color:var(--text)}
 
@@ -109,10 +110,30 @@
   .contact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px;margin-top:20px}
   .contact .line{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}
   .contact .k{color:var(--muted);width:76px;flex:none;font-size:14px}
+
+  /* 交付能力证据：作品截图墙 */
+  .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+  .shots figure{
+    margin:0;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;
+  }
+  .shots img{display:block;width:100%;height:auto}
+  .shots figcaption{
+    color:var(--muted);font-size:12px;line-height:1.55;
+    padding:10px 11px 12px;
+  }
+  .bridge{
+    margin-top:26px;padding:22px 24px;
+    background:rgba(74,222,128,.05);
+    border:1px solid var(--accent-dim);border-radius:12px;
+    font-size:15px;color:var(--muted);
+  }
+  .bridge b{color:var(--text)}
   @media(max-width:640px){
     .stats{grid-template-columns:1fr}
     .price-box{padding:28px}
     .price-num{font-size:36px}
+    .shots{grid-template-columns:repeat(2,1fr);gap:12px}
   }
 </style>
 </head>
@@ -121,7 +142,10 @@
 <header>
   <div class="wrap nav">
     <div class="logo">跃迁<span>·</span>智能</div>
-    <a href="./demo.html">先试一下 demo →</a>
+    <div class="nav-links">
+      <a href="./demo.html">先试一下 demo →</a>
+      <a href="#proof">做过的东西 →</a>
+    </div>
   </div>
 </header>
 
@@ -207,6 +231,41 @@
       <li><b>第 9 天 · 验收</b><span>你拿 20 个真实问题考它，答错的我改。标准是 90% 以上答对且不编造。</span></li>
       <li><b>第 10 天 · 交付</b><span>部署上线 + 培训 + 手册。尾款结清。</span></li>
     </ol>
+  </section>
+
+  <section id="proof">
+    <h2>顺手做的东西，也是同一个标准</h2>
+    <p class="lead">
+      聊天机器人是主营。但「能不能交付」不看嘴，看手上任何一件东西的完成度。
+      这个月我给自己做了个抖音小游戏《木鱼》——设计、美术、音效、自检、上线，一个人做完，已经公开上线。
+    </p>
+
+    <div class="shots">
+      <figure>
+        <img src="./assets/muyu/01-rest.png" alt="《木鱼》首屏：宣纸底、一只木鱼、一百零八颗念珠" loading="lazy">
+        <figcaption>首屏 · 只留一只木鱼</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/muyu/02-combo.png" alt="《木鱼》敲击中：一百零八颗念珠逐颗点亮" loading="lazy">
+        <figcaption>敲击 · 念珠逐颗点亮</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/muyu/03-level.png" alt="《木鱼》境界提升演出" loading="lazy">
+        <figcaption>境界提升 · 一共七级</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/muyu/04-daybook.png" alt="《木鱼》日课簿：累计、今日、最好、连续、圆满进度" loading="lazy">
+        <figcaption>日课簿 · 记录都在这</figcaption>
+      </figure>
+    </div>
+
+    <div class="bridge">
+      <b>这一件和你的项目是同一套做法：</b>
+      先把规格写下来，再动手；做完了自己先当用户点一遍；
+      音效、动效、留白这些「不好看也能上线」的地方，一样不省。
+      <br><br>
+      上线地址：抖音搜「木鱼」即可体验（互动内容，无广告、无内购）。
+    </div>
   </section>
 
   <section class="faq">
